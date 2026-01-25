@@ -1,11 +1,14 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { Transport } from '@nestjs/microservices';
+import { ConfigService } from '@nestjs/config';
 
 async function bootstrap() {
  const app = await NestFactory.create(AppModule);
+ const configService = app.get(ConfigService);
+  const port = configService.get('PORT');
  app.setGlobalPrefix('api');
-  await app.listen(process.env.PORT ?? 7000);
+  await app.listen(port);
   console.log('API Gateway is listening on 7000', );
 }
 bootstrap();
